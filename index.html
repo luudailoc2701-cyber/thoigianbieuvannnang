@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIGHTNING MATRIX - TOTAL RESPONSIVE MOBILE & WEB</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://www.youtube.com/iframe_api"></script>
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #e2e8f0; margin: 0; padding: 0;
+            background-color: #030305; overflow-x: hidden;
+            min-height: 100vh; position: relative;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        #KhungDoHoaNen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+
+        .FormDangNhapGoc { 
+            width: 90%; max-width: 380px; margin: auto; text-align: center; 
+            background: rgba(16, 16, 24, 0.85); border: 2px solid #00f2fe;
+            padding: 40px 20px; border-radius: 12px;
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.25);
+            box-sizing: border-box; backdrop-filter: blur(10px);
+            position: relative; z-index: 2;
+        }
+
+        .KhungUngDung {
+            background-color: rgba(12, 12, 18, 0.85); 
+            width: 96vw; min-height: 92vh; margin: 2vh auto;
+            border-radius: 16px; padding: 20px;
+            box-shadow: 0 0 40px rgba(0, 242, 254, 0.15);
+            border: 2px solid #00f2fe; backdrop-filter: blur(15px);
+            position: relative; z-index: 1;
+            box-sizing: border-box; display: flex; flex-direction: column;
+        }
+
+        h1, h2, h3 { color: #00f2fe; text-align: center; text-shadow: 0 0 10px rgba(0, 242, 254, 0.4); }
+        .AnTrangHoanToan { display: none !important; }
+        
+        input[type="text"], input[type="password"], input[type="month"] {
+            width: 100%; padding: 12px; margin: 10px 0;
+            background-color: #09090d; border: 1px solid #252535;
+            border-radius: 6px; color: white; box-sizing: border-box; font-size: 14px;
+        }
+        input:focus { border-color: #00f2fe; outline: none; box-shadow: 0 0 8px rgba(0, 242, 254, 0.4); }
+        
+        button {
+            background-color: #00f2fe; color: #08080a; border: none;
+            padding: 12px 20px; font-size: 14px; font-weight: bold;
+            border-radius: 6px; cursor: pointer; transition: 0.2s ease;
+        }
+        button:hover { background-color: #00fffa; transform: scale(1.01); box-shadow: 0 0 12px #00f2feaa; }
+
+        .ThanhChao { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 10px; flex-wrap: wrap; }
+        
+        .VungThemViec {
+            display: flex; gap: 15px; margin-bottom: 25px; background-color: #11111a;
+            padding: 15px; border-radius: 8px; border: 1px solid #232333; align-items: center; flex-wrap: wrap;
+        }
+        .VungThemViec input[type="text"] { margin: 0; flex: 2; min-width: 200px; }
+        .KhungChonThang { flex: 1; min-width: 160px; margin: 0; width: auto !important; }
+
+        /* 📐 CONTAINER NỘI DUNG CHÍNH */
+        .KhuVucNoiDungGiaoDien { 
+            display: flex; 
+            flex-direction: column; 
+            width: 100%; 
+            flex: 1; 
+            min-height: 0; 
+        }
+        .KhuVucNoiDungGiaoDien.CheDoDoc { 
+            flex-direction: row; 
+        }
+
+        /* KHỐI 1: KHUNG CHỨA BẢNG THỜI KHÓA BIỂU */
+        .KhungChuaBang { 
+            overflow: auto; background-color: #0a0a0f;
+            padding: 15px; border-radius: 12px; border: 1px solid #232333;
+            box-sizing: border-box; min-height: 150px; min-width: 100%;
+            height: 280px; 
+            -webkit-overflow-scrolling: touch; /* Vuốt mượt trên iOS */
+        }
+        .KhuVucNoiDungGiaoDien.CheDoDoc .KhungChuaBang { 
+            height: auto; 
+            width: 50%; 
+            min-width: 50%;
+        }
+
+        /* 🛠️ THANH KÉO PHÂN CHIA KHÔNG GIAN */
+        .ThanhKeoPhanChiaKhongGian {
+            background-color: #141420; position: relative; z-index: 10; box-sizing: border-box;
+            display: flex; align-items: center; justify-content: center; transition: background-color 0.2s;
+        }
+        .ThanhKeoPhanChiaKhongGian::after { content: '···'; color: #4b5563; font-weight: bold; font-size: 18px; letter-spacing: 2px; }
+        
+        .KhuVucNoiDungGiaoDien .ThanhKeoPhanChiaKhongGian {
+            height: 12px; width: 100%; cursor: ns-resize; margin: 6px 0;
+            border-top: 1px solid #232335; border-bottom: 1px solid #232335; border-radius: 4px;
+        }
+        .KhuVucNoiDungGiaoDien.CheDoDoc .ThanhKeoPhanChiaKhongGian {
+            width: 12px; height: auto; cursor: ew-resize; margin: 0 6px;
+            border-left: 1px solid #232335; border-right: 1px solid #232335; border-top: none; border-bottom: none;
+        }
+        .KhuVucNoiDungGiaoDien.CheDoDoc .ThanhKeoPhanChiaKhongGian::after { content: '⋮'; }
+        .ThanhKeoPhanChiaKhongGian:hover, .ThanhKeoPhanChiaKhongGian.DangKeo { background-color: #00f2fe; box-shadow: 0 0 12px #00f2fe; }
+
+        /* KHỐI 2: KHUNG CHỨA BIỂU ĐỒ */
+        .VungBieuDoAndControls { 
+            background-color: #11111a; padding: 20px;
+            border-radius: 12px; border: 1px solid #232333;
+            display: flex; flex-direction: column; box-sizing: border-box;
+            overflow: hidden; flex: 1; min-height: 250px;
+        }
+        
+        .VungCanvas { 
+            flex: 1; width: 100%; height: 100%; min-height: 280px;
+            position: relative; display: flex; justify-content: center; align-items: center; 
+        }
+        .VungCanvas canvas { position: absolute; top: 0; left: 0; width: 100% !important; height: 100% !important; }
+
+        .BangLichTrinh { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .BangLichTrinh th, .BangLichTrinh td { border: 1px solid #232333; padding: 10px; text-align: center; white-space: nowrap; }
+        .BangLichTrinh th { background-color: #14141f; color: #00f2fe; font-weight: bold; position: sticky; top: 0; z-index: 5; }
+        
+        /* Tối ưu ô checkbox trên Mobile */
+        .O_TichX { width: 22px; height: 22px; cursor: pointer; accent-color: #00f2fe; margin: 0; }
+        
+        .NutXoaViec { background-color: #ff3355; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; }
+        .CumNutChuyenBieuDo { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; }
+        .NutChuyenBieuDo, .NutBoCuc {
+            background-color: transparent; color: #00f2fe; border: 2px solid #00f2fe; 
+            padding: 6px 16px; font-size: 13px; width: auto; font-weight: bold; border-radius: 4px;
+        }
+        .NutChuyenBieuDo.Active, .NutBoCuc.Active { background-color: #00f2fe; color: #08080a; }
+
+        .KhungKhaiThacAI { margin-top: 20px; background-color: #0a0a0f; border: 1px dashed #00ff87; border-radius: 12px; padding: 15px; box-sizing: border-box; }
+        .ThanhTieuDeAI { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid #232333; padding-bottom: 8px; flex-wrap: wrap; gap: 10px; }
+        #NoiDungGiaiPhapAI {
+            background-color: #11111a; padding: 14px; border-radius: 8px; border-left: 4px solid #00ff87;
+            font-size: 14px; line-height: 1.6; color: #cbd5e1; max-height: 150px; overflow-y: auto; white-space: pre-line;
+        }
+        .NutGoiAI { background-color: #00ff87; color: #08080a; }
+
+        /* 📺 CỬA SỔ COMPONENT AUDIO MINI PLAYER */
+        .CuaSoMediaMini {
+            position: fixed; bottom: 20px; left: 20px; z-index: 999;
+            background: rgba(8, 8, 12, 0.96); border-radius: 14px; 
+            width: 330px; box-shadow: 0 0 25px rgba(0, 242, 254, 0.15);
+            box-sizing: border-box; backdrop-filter: blur(12px);
+            padding: 14px; border: 2px solid rgba(0, 242, 254, 0.4);
+            transition: transform 0.3s ease, bottom 0.3s ease;
+            display: flex; flex-direction: column;
+        }
+        .CuaSoMediaMini.AnMediaWindow { transform: translateY(calc(100% - 38px)); }
+        
+        .ThanhTieuDeCuaSo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; cursor: pointer; user-select: none; }
+        .VungKhungXemVideo { width: 100%; aspect-ratio: 16 / 9; background-color: #000; border-radius: 8px; overflow: hidden; position: relative; }
+        
+        .VungSongNhacDaTang { width: 100%; height: 40px; margin: 8px 0; background: rgba(15, 15, 25, 0.6); border-radius: 6px; overflow: hidden; border: 1px solid #1f1f32; }
+        #CanvasSongNhac { width: 100%; height: 100%; display: block; }
+
+        .BoNutMedia { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-top: 5px; flex-wrap: wrap; }
+        .NhomNutChinh { display: flex; gap: 4px; align-items: center; }
+        
+        .NutChucNangNho { 
+            background-color: #161622; color: #e2e8f0; padding: 6px 10px; 
+            font-size: 12px; border-radius: 4px; border: 1px solid #2d2d44; font-weight: bold;
+        }
+        .NutChucNangNho:hover { background-color: #00f2fe; color: #08080a; border-color: #00f2fe; }
+        .NutGiaoDienPlay { background-color: #00ff87; color: #08080a; border-color: #00ff87; }
+        
+        .CumVolumeCustom { display: flex; align-items: center; gap: 5px; background: #11111a; padding: 4px 8px; border-radius: 4px; border: 1px solid #222233; }
+        .ThanhKeoVolumeCustom { width: 55px; accent-color: #00f2fe; cursor: pointer; margin: 0; }
+        .ChonTocDoGiaoDien { background-color: #11111e; color: #00f2fe; border: 1px solid #2d2d44; font-size: 11px; padding: 4px; border-radius: 4px; height: 26px; }
+
+        .GocKeoKichThuocChuot {
+            position: absolute; bottom: 0; right: 0; width: 14px; height: 14px;
+            cursor: se-resize; background: linear-gradient(135deg, transparent 40%, #00f2fe 40%, transparent 60%, #00f2fe 60%);
+            border-bottom-right-radius: 12px; z-index: 1000;
+        }
+
+        /* ==========================================
+           📱 CO GIÃN THÔNG MINH TRÊN ĐIỆN THOẠI (MEDIA QUERY)
+           ========================================== */
+        @media screen and (max-width: 768px) {
+            .KhungUngDung { width: 98vw; margin: 1vh auto; padding: 12px; }
+            h1 { font-size: 18px !important; }
+            
+            /* Ép ma trận nội dung luôn nằm dọc thẳng hàng */
+            .KhuVucNoiDungGiaoDien, .KhuVucNoiDungGiaoDien.CheDoDoc { flex-direction: column !important; }
+            .KhuVucNoiDungGiaoDien.CheDoDoc .KhungChuaBang { width: 100% !important; }
+            
+            /* Ẩn thanh kéo phân chia vì trên điện thoại không dùng chuột kéo được */
+            .ThanhKeoPhanChiaKhongGian { display: none !important; }
+            
+            .VungThemViec { padding: 10px; gap: 8px; }
+            .VungThemViec input[type="text"], .KhungChonThang { flex: none; width: 100% !important; }
+            button { width: 100%; text-align: center; margin-top: 5px; }
+            
+            .CumNutChuyenBieuDo .NutChuyenBieuDo { flex: 1; }
+            .ThanhChao { flex-direction: column; text-align: center; }
+            .ThanhChao div { width: 100%; }
+            
+            /* Đẩy vị trí player cố định ở đáy màn hình điện thoại */
+            .CuaSoMediaMini { width: calc(100% - 20px); left: 10px; bottom: 10px; }
+            .GocKeoKichThuocChuot { display: none !important; } /* Tắt tính năng kéo rộng player trên cảm ứng */
+            .CumVolumeCustom { display: none; } /* Ẩn bớt thanh âm lượng trên mobile vì có nút vật lý */
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="KhungDoHoaNen"></canvas>
+
+    <div id="TrangDangNhap" class="FormDangNhapGoc">
+        <h2 style="margin-top: 0; font-size: 24px; letter-spacing: 1px;">LIGHTNING MATRIX</h2>
+        <p style="color: #6b7280; font-size: 13px; margin-bottom: 25px;">Hệ thống quản trị tối ưu đa nền tảng</p>
+        <input type="text" id="TenUser" placeholder="Tên tài khoản...">
+        <input type="password" id="MatKhauUser" placeholder="Mật mã khóa...">
+        <button id="BtnDangNhap" style="width: 100%; margin-top: 10px;">⚡ Kích Hoạt Ma Trận</button>
+    </div>
+
+    <div id="TrangChinh" class="KhungUngDung AnTrangHoanToan">
+        <div class="ThanhChao">
+            <span id="ChuChaoMung" style="color: #00f2fe; font-weight: bold; font-size: 15px;"></span>
+            <div style="display: flex; gap: 8px;">
+                <button class="NutBoCuc Active" id="BtnBoCucNang" onclick="doiBoCucManHinh('ngang', this)">Bố cục Ngang</button>
+                <button class="NutBoCuc" id="BtnBoCucDoc" onclick="doiBoCucManHinh('doc', this)">Chia Đôi</button>
+                <button id="BtnDangXuat" style="background-color: #ff3355; color: white; padding: 6px 15px;">Đăng xuất</button>
+            </div>
+        </div>
+        
+        <h1 style="font-size: 22px; margin: 5px 0 15px 0; letter-spacing: 1px;">BẢNG QUẢN LÝ TIẾN ĐỘ THỜI GIAN THỰC TẾ</h1>
+        
+        <div class="VungThemViec">
+            <div style="display:flex; flex-direction:column; gap:4px; width: 100%; max-width: 200px;" class="KhungChonThang">
+                <label style="font-size:11px; color:#00f2fe; font-weight:bold;">CHU KỲ THÁNG:</label>
+                <input type="month" id="KhungChonThang" onchange="thayDoiThangNamThucTe()">
+            </div>
+            <div style="display:flex; flex-direction:column; gap:4px; flex:2;">
+                <label style="font-size:11px; color:#00f2fe; font-weight:bold;">NHIỆM VỤ CHIẾN LƯỢC:</label>
+                <input type="text" id="TenViecMoi" placeholder="Nhập tên nhiệm vụ...">
+            </div>
+            <button id="BtnThemViec" style="margin-top: 16px;">+ Thêm Việc</button>
+        </div>
+
+        <div class="KhuVucNoiDungGiaoDien" id="KhungNoiDung">
+            <div class="KhungChuaBang" id="KhungLichResize">
+                <table class="BangLichTrinh" id="BangHienThi">
+                    <thead id="DauBang"></thead>
+                    <tbody id="ThanBang"></tbody>
+                </table>
+            </div>
+
+            <div id="ThanhResizerChinh" class="ThanhKeoPhanChiaKhongGian"></div>
+
+            <div class="VungBieuDoAndControls" id="KhungChartResize">
+                <h2 id="TieuDeChartThoiGian" style="font-size: 15px; margin: 0 0 10px 0; letter-spacing: 1px;">BIỂU ĐỒ TIẾP CẬN TỶ LỆ (%)</h2>
+                <div class="CumNutChuyenBieuDo">
+                    <button class="NutChuyenBieuDo Active" id="BtnChartPie" onclick="doiCheDoBieuDo('pie', this)">Quạt Tròn</button>
+                    <button class="NutChuyenBieuDo" id="BtnChartBar" onclick="doiCheDoBieuDo('bar', this)">Hình Cột</button>
+                </div>
+                <div class="VungCanvas" id="BoKhungCanvas">
+                    <canvas id="BieuDoQuat"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="KhungKhaiThacAI">
+            <div class="ThanhTieuDeAI">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 20px;">🧠</span>
+                    <h3 style="margin: 0; color: #00ff87; font-size: 15px;">CỐ VẤN CHIẾN LƯỢC - AI EXPERT</h3>
+                </div>
+                <button class="NutGoiAI" id="BtnKichHoatAI">🔮 Quét Biểu Đồ & Phân Tích</button>
+            </div>
+            <div id="NoiDungGiaiPhapAI">Hệ thống sẵn sàng. Nhấn quét dữ liệu để AI phân tích hiệu suất của bạn.</div>
+        </div>
+    </div>
+
+    <div id="KhungCuaSoMedia" class="CuaSoMediaMini AnTrangHoanToan">
+        <div id="ResizeHandle" class="GocKeoKichThuocChuot"></div>
+
+        <div class="ThanhTieuDeCuaSo" onclick="haCuaSoMedia()">
+            <span style="color:#00f2fe; font-size:11px; font-weight:bold; letter-spacing:1px;">🔮 CYBER AUDIO PLAYER</span>
+            <span id="NutThuGaoCuaSo" style="color:#00f2fe; font-size:11px;">🔽 Thu gọn</span>
+        </div>
+        
+        <div style="display: flex; gap: 4px; margin-bottom: 8px;">
+            <input type="text" id="UrlYtGiaoDien" style="padding:6px; font-size:11px; margin:0; border-color:#2d2d44; background:#09090f;" placeholder="Dán link bài hát YouTube...">
+            <button onclick="taiLuonVideoYoutube()" style="padding:0 10px; font-size:11px; background-color:#00f2fe; color:#08080a; font-weight:bold; border-radius:4px;">Nạp</button>
+        </div>
+
+        <div class="VungKhungXemVideo">
+            <div id="TrinhPhatCoreYt"></div>
+        </div>
+
+        <div class="VungSongNhacDaTang">
+            <canvas id="CanvasSongNhac"></canvas>
+        </div>
+
+        <div class="BoNutMedia">
+            <div class="NhomNutChinh">
+                <button class="NutChucNangNho NutGiaoDienPlay" onclick="playVideoYt()">▶</button>
+                <button class="NutChucNangNho" style="background-color:#ff3355; color:white;" onclick="pauseVideoYt()">⏸</button>
+            </div>
+
+            <div class="NhomNutChinh">
+                <button class="NutChucNangNho" onclick="tuaVideoYoutube(-10)">⏪</button>
+                <button class="NutChucNangNho" onclick="tuaVideoYoutube(10)">⏩</button>
+            </div>
+            
+            <select id="SelectSpeed" class="ChonTocDoGiaoDien" onchange="doiTocDoPhatYt(this.value)">
+                <option value="0.5">0.5x</option>
+                <option value="1" selected>1.0x</option>
+                <option value="1.5">1.5x</option>
+                <option value="2">2.0x</option>
+            </select>
+
+            <div class="CumVolumeCustom">
+                <input type="range" id="VolumeCuaSo" class="ThanhKeoVolumeCustom" min="0" max="100" value="50" oninput="doiVolCuaSo(this.value)">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ENGINE NỀN TIA SÉT
+        const canvasNen = document.getElementById("KhungDoHoaNen");
+        const ctxNen = canvasNen.getContext("2d");
+        let lightning = []; let flashOpacity = 0;
+
+        function resizeCanvas() { canvasNen.width = window.innerWidth; canvasNen.height = window.innerHeight; }
+        resizeCanvas(); window.addEventListener("resize", resizeCanvas);
+
+        function generateLightning() {
+            let xToanCuc = Math.random() * canvasNen.width;
+            let cacDiemNut = [{x: xToanCuc, y: 0}];
+            let doSauY = 0;
+            while(doSauY < canvasNen.height) {
+                doSauY += Math.random() * 40 + 20;
+                let bienDongX = cacDiemNut[cacDiemNut.length - 1].x + (Math.random() * 60 - 30);
+                cacDiemNut.push({x: bienDongX, y: doSauY});
+            }
+            return cacDiemNut;
+        }
+
+        function renderGiaoDienNen() {
+            ctxNen.clearRect(0, 0, canvasNen.width, canvasNen.height);
+            if (flashOpacity > 0) {
+                ctxNen.fillStyle = `rgba(0, 242, 254, ${flashOpacity * 0.25})`;
+                ctxNen.fillRect(0, 0, canvasNen.width, canvasNen.height);
+                flashOpacity -= 0.02;
+            }
+            if (Math.random() < 0.015 && lightning.length === 0) {
+                lightning = generateLightning();
+                flashOpacity = Math.random() * 0.2 + 0.1;
+            }
+            if (lightning.length > 0) {
+                ctxNen.strokeStyle = "rgba(0, 242, 254, 0.85)";
+                ctxNen.lineWidth = Math.random() * 2 + 1.5;
+                ctxNen.shadowBlur = 20; ctxNen.shadowColor = "#00f2fe";
+                ctxNen.beginPath(); ctxNen.moveTo(lightning[0].x, lightning[0].y);
+                for(let i=1; i<lightning.length; i++) { ctxNen.lineTo(lightning[i].x, lightning[i].y); }
+                ctxNen.stroke(); ctxNen.shadowBlur = 0;
+                if (Math.random() < 0.3) { lightning = []; }
+            }
+            requestAnimationFrame(renderGiaoDienNen);
+        }
+        renderGiaoDienNen();
+
+        // LOGIC CORE MATRIX 
+        let bieuDoCuaToi = null; let currentUser = ""; let danhSachCongViec = []; 
+        let typeBieuDoHienTai = 'pie'; let boCucHienTai = 'ngang'; let DAYS = 31;
+
+        const btnDangNhap = document.getElementById('BtnDangNhap');
+        const btnDangXuat = document.getElementById('BtnDangXuat');
+        const btnThemViec = document.getElementById('BtnThemViec');
+        const tenViecMoi = document.getElementById('TenViecMoi');
+        const khungNoiDung = document.getElementById('KhungNoiDung');
+        const dauBang = document.getElementById('DauBang');
+        const thanBang = document.getElementById('ThanBang');
+        const trangDangNhap = document.getElementById('TrangDangNhap');
+        const trangChinh = document.getElementById('TrangChinh');
+        const btnKichHoatAI = document.getElementById('BtnKichHoatAI');
+        const noiDungGiaiPhapAI = document.getElementById('NoiDungGiaiPhapAI');
+        const khungChonThang = document.getElementById('KhungChonThang');
+        const khungCuaSoMedia = document.getElementById('KhungCuaSoMedia');
+
+        const thoiGianThuc = new Date();
+        khungChonThang.value = thoiGianThuc.getFullYear() + "-" + String(thoiGianThuc.getMonth() + 1).padStart(2, '0');
+
+        function tinhSoNgayTrongThang(chuoiThangNam) {
+            if(!chuoiThangNam) return 31;
+            const [nam, thang] = chuoiThangNam.split('-').map(Number);
+            return new Date(nam, thang, 0).getDate(); 
+        }
+
+        function thayDoiThangNamThucTe() {
+            if(!currentUser) return;
+            DAYS = tinhSoNgayTrongThang(khungChonThang.value);
+            document.getElementById("TieuDeChartThoiGian").innerText = `BIỂU ĐỒ PHÂN TÍCH TỶ LỆ (%) THÁNG ${khungChonThang.value.split('-')[1]}/${khungChonThang.value.split('-')[0]}`;
+            const chuoiThangHienTai = khungChonThang.value; 
+            const duLieuThang = localStorage.getItem(`cyber_matrix_v37_${currentUser}_${chuoiThangHienTai}`);
+            danhSachCongViec = duLieuThang ? JSON.parse(duLieuThang) : [];
+            dungLaiGiaoDien();
+        }
+
+        btnDangNhap.addEventListener('click', function() {
+            const user = document.getElementById('TenUser').value.trim();
+            if (!user) { alert("Vui lòng điền thông tin tài khoản!"); return; }
+            currentUser = user;
+            
+            trangDangNhap.classList.add('AnTrangHoanToan');
+            trangChinh.classList.remove('AnTrangHoanToan');
+            khungCuaSoMedia.classList.remove('AnTrangHoanToan');
+            document.getElementById('ChuChaoMung').innerText = `CHỈ HUY: ${user.toUpperCase()} ⚡`;
+            
+            const linkNhacCu = localStorage.getItem(`cyber_matrix_audio_${currentUser}`);
+            if(linkNhacCu) { document.getElementById('UrlYtGiaoDien').value = linkNhacCu; }
+
+            thayDoiThangNamThucTe();
+            kichHoatEngineSongLayers(); 
+            khoiTaoTinhNangKeoGiaoDien();
+            khoiTaoBoKeoResizerChinh(); 
+        });
+
+        btnDangXuat.addEventListener('click', function() {
+            trangChinh.classList.add('AnTrangHoanToan');
+            trangDangNhap.classList.remove('AnTrangHoanToan');
+            khungCuaSoMedia.classList.add('AnTrangHoanToan');
+            document.getElementById('TenUser').value = ""; document.getElementById('MatKhauUser').value = "";
+            if(bieuDoCuaToi) { bieuDoCuaToi.destroy(); bieuDoCuaToi = null; }
+            if(corePlayerYt) { corePlayerYt.stopVideo(); }
+            isMusicPlaying = false;
+        });
+
+        btnThemViec.addEventListener('click', function() {
+            const viec = tenViecMoi.value.trim();
+            if (!viec) return;
+            if (danhSachCongViec.some(t => t.name === viec)) { alert("Nhiệm vụ này đã tồn tại trong tháng này!"); return; }
+            danhSachCongViec.push({ name: viec, grid: Array(DAYS).fill(false) });
+            tenViecMoi.value = ""; luuDuLieu(); dungLaiGiaoDien();
+        });
+
+        function dungLaiGiaoDien() {
+            dauBang.innerHTML = ""; thanBang.innerHTML = "";
+            if (danhSachCongViec.length === 0) {
+                dauBang.innerHTML = `<tr><th>Chưa có dữ liệu ma trận. Hãy thêm nhiệm vụ chiến lược!</th></tr>`;
+                veBieuDoInPhanTram([], [], typeBieuDoHienTai); return;
+            }
+
+            if (boCucHienTai === 'ngang') {
+                let headerHTML = `<tr><th style="text-align:left;">Nhiệm Vụ Chiến Lược</th>`;
+                for(let i=1; i<=DAYS; i++) headerHTML += `<th>${i}</th>`;
+                headerHTML += `<th>Hiệu Suất</th><th>Xóa</th></tr>`;
+                dauBang.innerHTML = headerHTML;
+
+                danhSachCongViec.forEach((task, ti) => {
+                    const row = document.createElement('tr');
+                    let checkedCount = task.grid ? task.grid.filter(Boolean).length : 0;
+                    let phanTram = ((checkedCount / DAYS) * 100).toFixed(0);
+
+                    let cellHTML = `<td style="text-align:left; font-weight:bold; color:#ffffff;">${task.name}</td>`;
+                    for(let i=0; i<DAYS; i++) {
+                        const check = (task.grid && task.grid[i]) ? 'checked' : '';
+                        cellHTML += `<td><input type="checkbox" class="O_TichX" data-ti="${ti}" data-day="${i}" ${check}></td>`;
+                    }
+                    cellHTML += `<td class="TongDiem" style="color:#00f2fe; font-weight:bold;">${phanTram}%</td>`;
+                    cellHTML += `<td><button class="NutXoaViec" onclick="xoaTask(${ti})">Xóa</button></td>`;
+                    row.innerHTML = cellHTML; thanBang.appendChild(row);
+                });
+            } else {
+                let headerHTML = `<tr><th style="background-color:#14141f; color:#00f2fe;">Ngày \\ Việc</th>`;
+                danhSachCongViec.forEach(task => { headerHTML += `<th>${task.name}</th>`; });
+                headerHTML += `</tr>`; dauBang.innerHTML = headerHTML;
+
+                for(let d=0; d<DAYS; d++) {
+                    const row = document.createElement('tr');
+                    let cellHTML = `<td style="background-color:#1a1a26; color:#00f2fe; font-weight:bold;">Ngày ${d+1}</td>`;
+                    danhSachCongViec.forEach((task, ti) => {
+                        const check = (task.grid && task.grid[d]) ? 'checked' : '';
+                        cellHTML += `<td><input type="checkbox" class="O_TichX" data-ti="${ti}" data-day="${d}" ${check}></td>`;
+                    });
+                    row.innerHTML = cellHTML; thanBang.appendChild(row);
+                }
+            }
+            gaiSuKienCheckbox();
+            let labels = danhSachCongViec.map(t => t.name);
+            let values = danhSachCongViec.map(t => t.grid ? t.grid.filter(Boolean).length : 0);
+            veBieuDoInPhanTram(labels, values, typeBieuDoHienTai);
+        }
+
+        function gaiSuKienCheckbox() {
+            document.querySelectorAll('.O_TichX').forEach(cb => {
+                cb.addEventListener('change', function() {
+                    const ti = parseInt(this.getAttribute('data-ti'));
+                    const day = parseInt(this.getAttribute('data-day'));
+                    if(!danhSachCongViec[ti].grid) danhSachCongViec[ti].grid = Array(DAYS).fill(false);
+                    danhSachCongViec[ti].grid[day] = this.checked;
+                    luuDuLieu();
+                    let valuesMoi = danhSachCongViec.map(t => t.grid ? t.grid.filter(Boolean).length : 0);
+                    if(bieuDoCuaToi) { bieuDoCuaToi.data.datasets[0].data = valuesMoi; bieuDoCuaToi.update(); }
+                    if (boCucHienTai === 'ngang') {
+                        let checkedCount = danhSachCongViec[ti].grid.filter(Boolean).length;
+                        this.parentElement.parentElement.querySelector('.TongDiem').innerText = ((checkedCount / DAYS) * 100).toFixed(0) + "%";
+                    }
+                });
+            });
+        }
+
+        function xoaTask(index) {
+            if (confirm(`Xóa bỏ nhiệm vụ "${danhSachCongViec[index].name}"?`)) {
+                danhSachCongViec.splice(index, 1); luuDuLieu(); dungLaiGiaoDien();
+            }
+        }
+
+        function luuDuLieu() { 
+            const chuoiThangHienTai = khungChonThang.value;
+            localStorage.setItem(`cyber_matrix_v37_${currentUser}_${chuoiThangHienTai}`, JSON.stringify(danhSachCongViec)); 
+        }
+
+        function doiCheDoBieuDo(type, btn) { 
+            typeBieuDoHienTai = type; 
+            document.querySelectorAll('.NutChuyenBieuDo').forEach(n => n.classList.remove('Active')); 
+            btn.classList.add('Active'); 
+            dungLaiGiaoDien(); 
+        }
+        
+        function doiBoCucManHinh(kieu, btn) { 
+            boCucHienTai = kieu; 
+            document.querySelectorAll('.NutBoCuc').forEach(n => n.classList.remove('Active')); 
+            btn.classList.add('Active'); 
+            
+            const khuvuc = document.getElementById('KhungNoiDung');
+            const bangLich = document.getElementById('KhungLichResize');
+            const vungCanvas = document.getElementById('BoKhungCanvas');
+            
+            bangLich.style.width = ''; bangLich.style.height = '';
+
+            if(kieu==='doc') {
+                khuvuc.classList.add('CheDoDoc'); vungCanvas.style.minHeight = "0"; 
+            } else {
+                khuvuc.classList.remove('CheDoDoc'); vungCanvas.style.minHeight = "280px"; 
+            }
+            dungLaiGiaoDien(); 
+        }
+
+        function veBieuDoInPhanTram(labels, data, type) {
+            if (bieuDoCuaToi) { bieuDoCuaToi.destroy(); }
+            const ctx = document.getElementById('BieuDoQuat').getContext('2d');
+            let tongDiemCacMuc = data.reduce((a, b) => a + b, 0);
+
+            const pluginInSoPhanTram = {
+                id: 'inSoPhanTramMatDinh',
+                afterDatasetsDraw(chart) {
+                    const { ctx } = chart; ctx.save();
+                    chart.data.datasets.forEach((dataset, i) => {
+                        const meta = chart.getDatasetMeta(i);
+                        meta.data.forEach((element, index) => {
+                            let value = dataset.data[index];
+                            if (value === 0 || tongDiemCacMuc === 0) return;
+                            let chuoiPhanTram = ((value / tongDiemCacMuc) * 100).toFixed(0) + "%";
+                            let x, y;
+                            if (type === 'pie') { const center = element.getCenterPoint(); x = center.x; y = center.y; }
+                            else { x = element.x; y = element.y + 15; }
+                            ctx.shadowColor = 'rgba(0, 0, 0, 0.9)'; ctx.shadowBlur = 6;
+                            ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px Arial';
+                            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                            ctx.fillText(chuoiPhanTram, x, y); ctx.shadowBlur = 0;
+                        });
+                    });
+                    ctx.restore();
+                }
+            };
+
+            bieuDoCuaToi = new Chart(ctx, {
+                type: type,
+                data: {
+                    labels: labels.length === 0 ? ['Trống'] : labels,
+                    datasets: [{ 
+                        data: data.length === 0 ? [0] : data, 
+                        backgroundColor: ['#00f2fe', '#00ff87', '#ffaa00', '#ff0055', '#7b2cbf', '#e2e8f0', '#f59e0b'], 
+                        borderWidth: 2, borderColor: '#11111a' 
+                    }]
+                },
+                plugins: [pluginInSoPhanTram],
+                options: { 
+                    responsive: true, 
+                    maintainAspectRatio: false, 
+                    layout: { padding: 15 },
+                    plugins: { legend: { position: 'top', labels: { color: '#e2e8f0', font: { size: 12 } } } },
+                    scales: type === 'bar' ? { y: { beginAtZero: true, ticks: { color: 'white' } }, x: { ticks: { color: 'white' } } } : {}
+                }
+            });
+        }
+
+        // RESIZER CHÍNH
+        function khoiTaoBoKeoResizerChinh() {
+            const resizer = document.getElementById('ThanhResizerChinh');
+            const khungLich = document.getElementById('KhungLichResize');
+            const container = document.getElementById('KhungNoiDung');
+            let dangGiuChuot = false;
+
+            resizer.addEventListener('mousedown', function(e) {
+                e.preventDefault(); dangGiuChuot = true; resizer.classList.add('DangKeo');
+            });
+
+            window.addEventListener('mousemove', function(e) {
+                if (!dangGiuChuot || window.innerWidth <= 768) return;
+                const thongTinVungChua = container.getBoundingClientRect();
+                if (boCucHienTai === 'ngang') {
+                    let chieuCaoMoi = e.clientY - thongTinVungChua.top;
+                    if (chieuCaoMoi >= 150 && chieuCaoMoi <= thongTinVungChua.height - 150) khungLich.style.height = chieuCaoMoi + 'px';
+                } else {
+                    let chieuRongMoi = e.clientX - thongTinVungChua.left;
+                    let phanTramRong = (chieuRongMoi / thongTinVungChua.width) * 100;
+                    if (phanTramRong >= 20 && phanTramRong <= 80) khungLich.style.width = phanTramRong + '%';
+                }
+                if(bieuDoCuaToi) bieuDoCuaToi.resize();
+            });
+
+            window.addEventListener('mouseup', function() {
+                if (dangGiuChuot) { dangGiuChuot = false; resizer.classList.remove('DangKeo'); }
+            });
+        }
+
+        // AI EXPERT
+        btnKichHoatAI.addEventListener('click', async function() {
+            if (danhSachCongViec.length === 0) { alert("Hãy thêm nhiệm vụ trước!"); return; }
+            let kiemTraTich = false;
+            danhSachCongViec.forEach(t => { if(t.grid && t.grid.filter(Boolean).length > 0) kiemTraTich = true; });
+            if (!kiemTraTich) { noiDungGiaiPhapAI.innerText = "📌 [Cố Vấn Matrix]: Biểu đồ chưa có dữ liệu."; return; }
+
+            btnKichHoatAI.innerText = "🌀 Đang chẩn đoán..."; btnKichHoatAI.disabled = true;
+            let chuoiDuLieuPhanTich = ""; let tongTichToanBo = 0;
+            danhSachCongViec.forEach(t => { tongTichToanBo += t.grid ? t.grid.filter(Boolean).length : 0; });
+            danhSachCongViec.forEach(t => {
+                let tich = t.grid ? t.grid.filter(Boolean).length : 0;
+                let phanTramBieuDo = tongTichToanBo > 0 ? ((tich / tongTichToanBo) * 100).toFixed(0) : 0;
+                let hieuSuatThang = ((tich / DAYS) * 100).toFixed(0);
+                chuoiDuLieuPhanTich += `Nhiệm vụ "${t.name}": Đóng góp ${phanTramBieuDo}% diện tích biểu đồ quạt, đạt hiệu suất ${hieuSuatThang}%. `;
+            });
+
+            const promptSieuCap = `Bạn là một Cố vấn tối ưu hóa thời gian và hiệu suất cá nhân cao cấp. Hãy phân tích ma trận tiến độ tháng này của người dùng dựa trên dữ liệu sau: ${chuoiDuLieuPhanTich}. Viết liền mạch thành một đoạn văn phân tích từ 3-4 câu, KHÔNG dùng dấu sao (*), dấu băm (#), dấu gạch đầu dòng.`;
+
+            try {
+                const b1 = "AIzaSyD"; const b2 = "W_Xn-P8Hl9q0GqJWh2vG6j-w"; const b3 = "wBclVLoQ";
+                const urlAPI = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=' + b1 + b2 + b3;
+                const response = await fetch(urlAPI, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ contents: [{ parts: [{ text: promptSieuCap }] }] }) });
+                const data = await response.json();
+                if (data && data.candidates && data.candidates[0].content.parts[0].text) {
+                    noiDungGiaiPhapAI.innerText = "📌 [Cố Vấn]: " + data.candidates[0].content.parts[0].text.replace(/[\*\#\`\-\>]/g, "").trim();
+                } else { noiDungGiaiPhapAI.innerText = "📌 [Cố Vấn Matrix]: Hệ thống ghi nhận cục bộ."; }
+            } catch (err) { noiDungGiaiPhapAI.innerText = "📌 [Cố Vấn Matrix]: Hệ thống ghi nhận cục bộ."; }
+            finally { btnKichHoatAI.innerText = "🔮 Quét Biểu Đồ & Phân Tích"; btnKichHoatAI.disabled = false; }
+        });
+
+        // PLAYER INTERACTIVE VIDEO/AUDIO
+        let corePlayerYt = null; let isWindowMo = true; let isMusicPlaying = false; let chuKyThoiGianSong = 0;
+        const canvasSong = document.getElementById("CanvasSongNhac"); const ctxSong = canvasSong.getContext("2d");
+
+        function fixKichThuocCanvasSong() { canvasSong.width = canvasSong.parentElement.clientWidth; canvasSong.height = canvasSong.parentElement.clientHeight; }
+
+        function khoiTaoTinhNangKeoGiaoDien() {
+            const khungCuaSo = document.getElementById('KhungCuaSoMedia'); const handleKeo = document.getElementById('ResizeHandle'); let dangKeoChuot = false;
+            if(!handleKeo) return;
+            handleKeo.addEventListener('mousedown', function(e) { e.preventDefault(); e.stopPropagation(); dangKeoChuot = true; });
+            window.addEventListener('mousemove', function(e) {
+                if (!dangKeoChuot || window.innerWidth <= 768) return;
+                let chieuRongMoi = e.clientX - khungCuaSo.getBoundingClientRect().left;
+                if (chieuRongMoi >= 280 && chieuRongMoi <= 600) { khungCuaSo.style.width = chieuRongMoi + 'px'; fixKichThuocCanvasSong(); }
+            });
+            window.addEventListener('mouseup', function() { dangKeoChuot = false; });
+        }
+
+        function trichXuatIdYtCuaSo(url) {
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+            const match = url.match(regExp); return (match && match[2].length === 11) ? match[2] : null;
+        }
+
+        function taiLuonVideoYoutube() {
+            const urlGoc = document.getElementById('UrlYtGiaoDien').value.trim(); if(!urlGoc) { alert("Vui lòng điền link YouTube!"); return; }
+            const vId = trichXuatIdYtCuaSo(urlGoc); if(!vId) { alert("Link YouTube không đúng định dạng!"); return; }
+            localStorage.setItem(`cyber_matrix_audio_${currentUser}`, urlGoc);
+
+            if (corePlayerYt) { corePlayerYt.loadVideoById(vId); } 
+            else {
+                corePlayerYt = new YT.Player('TrinhPhatCoreYt', {
+                    height: '100%', width: '100%', videoId: vId,
+                    playerVars: { 'autoplay': 1, 'controls': 0, 'modestbranding': 1, 'rel': 0, 'loop': 1, 'playlist': vId },
+                    events: {
+                        'onReady': function(e) { e.target.setVolume(50); e.target.playVideo(); isMusicPlaying = true; },
+                        'onStateChange': function(e) { isMusicPlaying = (e.data === 1); }
+                    }
+                });
+            }
+        }
+
+        function playVideoYt() { if(corePlayerYt && corePlayerYt.playVideo) { corePlayerYt.playVideo(); isMusicPlaying = true; } }
+        function pauseVideoYt() { if(corePlayerYt && corePlayerYt.pauseVideo) { corePlayerYt.pauseVideo(); isMusicPlaying = false; } }
+        function tuaVideoYoutube(giay) { if(corePlayerYt && corePlayerYt.getCurrentTime) { let t = corePlayerYt.getCurrentTime(); corePlayerYt.seekTo(t + giay, true); } }
+        function doiTocDoPhatYt(tocDo) { if(corePlayerYt && corePlayerYt.setPlaybackRate) { corePlayerYt.setPlaybackRate(parseFloat(tocDo)); } }
+        function doiVolCuaSo(val) { if(corePlayerYt && corePlayerYt.setVolume) { corePlayerYt.setVolume(val); } }
+
+        function kichHoatEngineSongLayers() {
+            fixKichThuocCanvasSong(); window.addEventListener('resize', fixKichThuocCanvasSong);
+            function drawLayers() {
+                ctxSong.clearRect(0, 0, canvasSong.width, canvasSong.height);
+                chuKyThoiGianSong += isMusicPlaying ? 0.08 : 0.005; 
+                const cauHinhLayers = [
+                    { bieuDoTanSo: 0.015, bienDo: isMusicPlaying ? 14 : 3, tocDo: 0.4, mauSac: "rgba(0, 255, 135, 0.25)" }, 
+                    { bieuDoTanSo: 0.025, bienDo: isMusicPlaying ? 18 : 4, tocDo: -0.7, mauSac: "rgba(123, 44, 191, 0.4)" }, 
+                    { bieuDoTanSo: 0.020, bienDo: isMusicPlaying ? 16 : 3, tocDo: 0.9, mauSac: "rgba(0, 242, 254, 0.5)" },  
+                    { bieuDoTanSo: 0.035, bienDo: isMusicPlaying ? 22 : 5, tocDo: 1.3, mauSac: "rgba(255, 0, 85, 0.6)" }    
+                ];
+                cauHinhLayers.forEach(layer => {
+                    ctxSong.beginPath(); ctxSong.fillStyle = layer.mauSac;
+                    for (let x = 0; x <= canvasSong.width; x++) {
+                        let y = canvasSong.height / 2 + Math.sin(x * layer.bieuDoTanSo + chuKyThoiGianSong * layer.tocDo) * layer.bienDo + Math.cos(x * 0.01 + chuKyThoiGianSong * 0.5) * (layer.bienDo * 0.3);
+                        if (x === 0) ctxSong.moveTo(x, y); else ctxSong.lineTo(x, y);
+                    }
+                    ctxSong.lineTo(canvasSong.width, canvasSong.height); ctxSong.lineTo(0, canvasSong.height);
+                    ctxSong.closePath(); ctxSong.fill();
+                });
+                requestAnimationFrame(drawLayers);
+            }
+            drawLayers();
+        }
+
+        function haCuaSoMedia() {
+            const khung = document.getElementById('KhungCuaSoMedia'); const nutText = document.getElementById('NutThuGaoCuaSo');
+            isWindowMo = !isWindowMo;
+            if(isWindowMo) { khung.classList.remove('AnMediaWindow'); nutText.innerText = "🔽 Thu gọn"; } 
+            else { khung.classList.add('AnMediaWindow'); nutText.innerText = "🔼 Mở rộng"; }
+        }
+        setTimeout(haCuaSoMedia, 600);
+    </script>
+</body>
+</html>
